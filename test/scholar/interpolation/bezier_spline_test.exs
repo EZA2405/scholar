@@ -39,21 +39,27 @@ defmodule Scholar.Interpolation.BezierSplineTest do
 
     test "input validation error cases" do
       assert_raise ArgumentError,
-                   "expected x to be a tensor with shape {n}, where n > 2, got: {1, 1, 1}",
+                   "expected x to be a tensor with shape {n}, where n > 3, got: {1, 1, 1}",
                    fn ->
                      BezierSpline.fit(Nx.iota({1, 1, 1}), Nx.iota({1, 1, 1}))
                    end
 
       assert_raise ArgumentError,
-                   "expected x to be a tensor with shape {n}, where n > 2, got: {}",
+                   "expected x to be a tensor with shape {n}, where n > 3, got: {}",
                    fn ->
                      BezierSpline.fit(Nx.iota({}), Nx.iota({}))
                    end
 
       assert_raise ArgumentError,
-                   "expected x to be a tensor with shape {n}, where n > 2, got: {1}",
+                   "expected x to be a tensor with shape {n}, where n > 3, got: {1}",
                    fn ->
                      BezierSpline.fit(Nx.iota({1}), Nx.iota({1}))
+                   end
+
+      assert_raise ArgumentError,
+                   "expected x to be a tensor with shape {n}, where n > 3, got: {3}",
+                   fn ->
+                     BezierSpline.fit(Nx.iota({3}), Nx.iota({3}))
                    end
 
       assert_raise ArgumentError, "expected y to have shape {4}, got: {3}", fn ->
